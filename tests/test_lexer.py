@@ -4,6 +4,21 @@ from lexer import tokenize
 
 class TestLexer(unittest.TestCase):
 
+    def test_hex_color_token_lengths(self):
+        for color in ("#abc", "#AbCd", "#2563eb", "#A1b2c3D4"):
+            with self.subTest(color=color):
+                self.assertIn(("HEX_COLOR", color), tokenize(f"color {color}"))
+
+    def test_rejects_malformed_hex_colors(self):
+        for color in ("#", "#12", "#12345", "#1234567", "#123456789",
+                      "#ggg", "#123xyz", "#abcdef_", "#１２３"):
+            with self.subTest(color=color):
+                with self.assertRaisesRegex(SyntaxError, "Invalid hexadecimal color"):
+                    tokenize(f"color {color}")
+
+    def test_quoted_hex_color_is_a_string(self):
+        self.assertIn(("STRING", "#abc"), tokenize('text "#abc"'))
+
     def test_component_parameters(self):
 
         tokens = tokenize("component Stage(name, shade):")

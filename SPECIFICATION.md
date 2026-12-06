@@ -37,14 +37,17 @@ Page elements cannot be nested.
 | padding | Integer |
 | spacing | Integer |
 | rounded | Integer |
-| color | Identifier |
-| background | Identifier |
+| color | Identifier or hexadecimal color |
+| background | Identifier or hexadecimal color |
 | align | Identifier |
 | justify | Identifier |
 
 Numerical styling values represent nonnegative integer pixel measurements.
 
-Color values are currently passed to the browser as CSS color identifiers.
+Color values are passed to the browser as CSS colors. The `color` and
+`background` properties accept unquoted identifiers such as `navy` or CSS
+hexadecimal colors: `#RGB`, `#RGBA`, `#RRGGBB`, or `#RRGGBBAA`. Hexadecimal
+digits are case-insensitive. For example, `color #2563eb` sets the text color.
 
 ## 5. Layout semantics
 
@@ -79,7 +82,7 @@ The compiler converts source files into self-contained HTML documents with gener
 
 ## 8. Current limitations
 
-The language does not yet support variables, functions, events, comments, escaped quotation marks, hexadecimal colors, responsive breakpoints or reusable components.
+The language does not yet support variables, functions, events, comments, escaped quotation marks, responsive breakpoints or reusable components.
 
 Multiple top-level page declarations are not yet strictly validated.
 
@@ -145,6 +148,7 @@ Supported argument types:
 - Quoted strings
 - Integer numbers
 - Identifiers
+- Hexadecimal colors
 
 Argument types must satisfy the requirements of the elements and properties in which they are used.
 

@@ -4,6 +4,44 @@ from compiler import compile_source
 
 class TestCompiler(unittest.TestCase):
 
+    def test_hex_colors_render_css(self):
+        html = compile_source(
+            'heading "Colors":\n    color #FA0\n    background #A1B2C3d4'
+        )
+        self.assertIn("color: #FA0", html)
+        self.assertIn("background-color: #A1B2C3d4", html)
+
+    def test_hex_color_as_forwarded_component_argument(self):
+        source = """
+component Label(shade):
+    heading "Colors":
+        color shade
+
+component Wrapper(tint):
+    use Label(tint)
+
+use Wrapper(#2563eb)
+use Wrapper(navy)
+"""
+        html = compile_source(source)
+        self.assertIn("color: #2563eb", html)
+        self.assertIn("color: navy", html)
+
+    def test_hex_color_cannot_be_used_as_layout_value(self):
+        with self.assertRaises(SyntaxError):
+            compile_source('column:\n    align #abc')
+
+    def test_hex_color_cannot_satisfy_numeric_parameter(self):
+        source = """
+component Box(space):
+    column:
+        padding space
+
+use Box(#abc)
+"""
+        with self.assertRaisesRegex(SyntaxError, "expected NUMBER, got HEX_COLOR"):
+            compile_source(source)
+
     def test_unused_component_missing_argument(self):
 
         source = '''

@@ -1,3 +1,6 @@
+from lexer import COLOR_TOKEN_TYPES
+
+
 CONTAINERS = {"page", "column", "row"}
 
 CONTENT = {"heading", "text", "button"}
@@ -9,8 +12,8 @@ PROPERTIES = {
     "padding": "NUMBER",
     "spacing": "NUMBER",
     "rounded": "NUMBER",
-    "color": "IDENTIFIER",
-    "background": "IDENTIFIER",
+    "color": "COLOR",
+    "background": "COLOR",
     "align": "IDENTIFIER",
     "justify": "IDENTIFIER"
 }
@@ -38,7 +41,8 @@ class Parser:
             if token[0] not in {
                 "STRING",
                 "NUMBER",
-                "IDENTIFIER"
+                "IDENTIFIER",
+                "HEX_COLOR"
             }:
                 raise SyntaxError(
                     f"Invalid argument: {token[1]}"
@@ -331,5 +335,10 @@ class Parser:
             self.advance()
 
             return ("PARAMETER", token[1])
+
+        if expected_type == "COLOR":
+            if token[0] not in COLOR_TOKEN_TYPES:
+                raise SyntaxError(f"Expected color, got {token}")
+            return self.advance()[1]
 
         return self.expect(expected_type)[1]

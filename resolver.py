@@ -1,3 +1,6 @@
+from lexer import COLOR_TOKEN_TYPES
+
+
 PROPERTY_TYPES = {
     "size": "NUMBER",
     "width": "NUMBER",
@@ -5,8 +8,8 @@ PROPERTY_TYPES = {
     "padding": "NUMBER",
     "spacing": "NUMBER",
     "rounded": "NUMBER",
-    "color": "IDENTIFIER",
-    "background": "IDENTIFIER",
+    "color": "COLOR",
+    "background": "COLOR",
     "align": "IDENTIFIER",
     "justify": "IDENTIFIER"
 }
@@ -85,7 +88,10 @@ def resolve_value(value, bindings, expected_type):
         bindings
     )
 
-    if token_type != expected_type:
+    accepted_types = (
+        COLOR_TOKEN_TYPES if expected_type == "COLOR" else {expected_type}
+    )
+    if token_type not in accepted_types:
 
         raise SyntaxError(
             f"Invalid parameter type: expected "
