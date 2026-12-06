@@ -35,6 +35,10 @@ def tokenize(source):
     tokens = []
     i = 0
 
+    def comment_end(offset):
+        newline = source.find("\n", offset + 2)
+        return len(source) if newline == -1 else newline
+
     while i < len(source):
 
         if at_line_start:
@@ -57,6 +61,11 @@ def tokenize(source):
             # Ignore empty lines
             if source[i] == "\n":
                 i += 1
+                continue
+
+            # Comment-only lines do not introduce or close blocks.
+            if source.startswith("//", i):
+                i = min(comment_end(i) + 1, len(source))
                 continue
 
             current_indent = indent_stack[-1]
@@ -87,6 +96,10 @@ def tokenize(source):
         # Skip spaces and tabs
         if char in " \t":
             i += 1
+
+        # Keep the newline after a trailing comment to end the instruction.
+        elif source.startswith("//", i):
+            i = comment_end(i)
 
         # Recognize newlines
         elif char == "\n":

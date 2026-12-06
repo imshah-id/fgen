@@ -4,6 +4,34 @@ from lexer import tokenize
 
 class TestLexer(unittest.TestCase):
 
+    def test_comment_only_lines_do_not_change_indentation(self):
+        source = (
+            '// Before the block\n'
+            'column:\n'
+            '       // This indentation does not introduce a block.\n'
+            '    heading "Hello"\n'
+            '// This comment does not close the block.\n'
+            '    text "World"\n'
+            '  // Final comment without a newline'
+        )
+        expected = tokenize('column:\n    heading "Hello"\n    text "World"\n')
+        self.assertEqual(tokenize(source), expected)
+
+    def test_inline_comments_preserve_newline_and_quoted_slashes(self):
+        source = (
+            'column: // Block starts on the next line.\n'
+            '    text "https://example.com"// EOF after the comment'
+        )
+        expected = tokenize('column:\n    text "https://example.com"')
+        self.assertEqual(tokenize(source), expected)
+
+    def test_comment_only_source_has_no_statements(self):
+        self.assertEqual(tokenize('  // Nothing to compile'), [("EOF", None)])
+
+    def test_single_slash_is_not_a_comment(self):
+        with self.assertRaises(SyntaxError):
+            tokenize('heading "Hello" / not a comment')
+
     def test_component_parameters(self):
 
         tokens = tokenize("component Stage(name, shade):")

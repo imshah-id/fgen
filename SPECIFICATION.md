@@ -9,8 +9,20 @@ Source files conventionally use the `.ui` extension and UTF-8 encoding.
 - Each indentation level consists of four spaces.
 - Tabs are prohibited in indentation.
 - A colon introduces a nested block.
-- Empty lines are ignored.
+- Empty lines and comment-only lines are ignored.
 - Indentation determines element ownership.
+
+### Single-line comments
+
+`//` starts a comment outside a quoted string. Comments run to the end of
+the line and can appear on their own or after an instruction. Comment-only
+lines do not start or end indentation blocks.
+
+```text
+column: // Profile details
+    // This line does not add an element.
+    text "https://example.com" // The URL is preserved.
+```
 
 ## 3. Elements
 
@@ -79,7 +91,7 @@ The compiler converts source files into self-contained HTML documents with gener
 
 ## 8. Current limitations
 
-The language does not yet support variables, functions, events, comments, escaped quotation marks, hexadecimal colors, responsive breakpoints or reusable components.
+The language does not yet support variables, functions, events, escaped quotation marks, hexadecimal colors, responsive breakpoints or reusable components.
 
 Multiple top-level page declarations are not yet strictly validated.
 
