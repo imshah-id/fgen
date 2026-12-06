@@ -48,3 +48,103 @@ class TestLexer(unittest.TestCase):
 
         with self.assertRaises(SyntaxError):
             tokenize("@")
+
+    def test_component_parameters(self):
+
+        tokens = tokenize("component Stage(name, shade):")
+
+        expected = [
+            ("KEYWORD", "component"),
+            ("IDENTIFIER", "Stage"),
+            ("LPAREN", "("),
+            ("IDENTIFIER", "name"),
+            ("COMMA", ","),
+            ("IDENTIFIER", "shade"),
+            ("RPAREN", ")"),
+            ("COLON", ":"),
+            ("NEWLINE", "\n"),
+            ("EOF", None)
+        ]
+
+        self.assertEqual([token[:2] for token in tokens], expected)
+
+    def test_component_arguments(self):
+
+        tokens = tokenize('use Stage("Lexer", navy, 20)')
+
+        expected = [
+            ("KEYWORD", "use"),
+            ("IDENTIFIER", "Stage"),
+            ("LPAREN", "("),
+            ("STRING", "Lexer"),
+            ("COMMA", ","),
+            ("IDENTIFIER", "navy"),
+            ("COMMA", ","),
+            ("NUMBER", 20),
+            ("RPAREN", ")"),
+            ("NEWLINE", "\n"),
+            ("EOF", None)
+        ]
+
+        self.assertEqual([token[:2] for token in tokens], expected)
+
+    def test_empty_argument_list(self):
+
+        tokens = tokenize("use Arrow()")
+
+        expected = [
+            ("KEYWORD", "use"),
+            ("IDENTIFIER", "Arrow"),
+            ("LPAREN", "("),
+            ("RPAREN", ")"),
+            ("NEWLINE", "\n"),
+            ("EOF", None)
+        ]
+
+        self.assertEqual([token[:2] for token in tokens], expected)
+
+    def test_punctuation_inside_string(self):
+
+        tokens = tokenize('text "Hello, World (Fgen)"')
+
+        self.assertIn(
+            ("STRING", "Hello, World (Fgen)"),
+            [token[:2] for token in tokens]
+        )
+
+    def test_component_definition(self):
+
+        source = 'component Arrow:\n    text "↓"'
+
+        expected = [
+            ("KEYWORD", "component"),
+            ("IDENTIFIER", "Arrow"),
+            ("COLON", ":"),
+            ("NEWLINE", "\n"),
+            ("INDENT", 4),
+            ("KEYWORD", "text"),
+            ("STRING", "↓"),
+            ("NEWLINE", "\n"),
+            ("DEDENT", 0),
+            ("EOF", None)
+        ]
+
+        self.assertEqual([token[:2] for token in tokenize(source)], expected)
+
+    def test_component_usage(self):
+
+        expected = [
+            ("KEYWORD", "use"),
+            ("IDENTIFIER", "Arrow"),
+            ("NEWLINE", "\n"),
+            ("EOF", None)
+        ]
+
+        self.assertEqual([token[:2] for token in tokenize("use Arrow")], expected)
+
+    def test_component_name_case_sensitivity(self):
+
+        tokens = tokenize("use Arrow\nuse arrow")
+
+        self.assertIn(("IDENTIFIER", "Arrow"), [token[:2] for token in tokens])
+        self.assertIn(("IDENTIFIER", "arrow"), [token[:2] for token in tokens])

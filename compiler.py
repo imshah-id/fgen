@@ -1,19 +1,23 @@
 import argparse
 from pathlib import Path
-
 from lexer import tokenize
 from parser import Parser
 from generator import generate_html
+from resolver import resolve_components
 
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def compile_source(source):
 
     tokens = tokenize(source)
+
     ast = Parser(tokens).parse()
-    html = generate_html(ast)
+
+    resolved_ast = resolve_components(ast)
+
+    html = generate_html(resolved_ast)
 
     return html
 

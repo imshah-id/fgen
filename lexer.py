@@ -22,6 +22,10 @@ KEYWORDS = {
     "row",
     "column",
 
+    # Components
+    "component",
+    "use",
+
     # Appearance
     "size",
     "color",
@@ -53,6 +57,7 @@ def tokenize(source):
         tokens.append(Token(kind, value, line, offset - line_start + 1))
 
     while i < len(source):
+
         if at_line_start:
 
             spaces = 0
@@ -159,7 +164,19 @@ def tokenize(source):
             value = int(source[start:i])
             emit("NUMBER", value, start)
 
-        # Recognize colons
+        # Recognize punctuation
+        elif char == "(":
+            emit("LPAREN", "(", i)
+            i += 1
+
+        elif char == ")":
+            emit("RPAREN", ")", i)
+            i += 1
+
+        elif char == ",":
+            emit("COMMA", ",", i)
+            i += 1
+
         elif char == ":":
             emit("COLON", ":", i)
             i += 1

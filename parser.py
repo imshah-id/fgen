@@ -25,7 +25,86 @@ def _error(message, token):
 
 class Parser:
 
+    def parse_arguments(self):
+
+        arguments = []
+
+        if self.current().kind != "LPAREN":
+            return arguments
+
+        self.expect("LPAREN")
+
+        if self.current().kind == "RPAREN":
+            self.advance()
+            return arguments
+
+        while True:
+
+            token = self.current()
+
+            if token.kind not in {
+                "STRING",
+                "NUMBER",
+                "IDENTIFIER"
+            }:
+                raise _error(f"Invalid argument: {token.value}", token)
+
+            if (
+                token.kind == "IDENTIFIER"
+                and token.value in self.parameters
+            ):
+                arguments.append(
+                    ("PARAMETER", token.value)
+                )
+
+            else:
+                arguments.append((token.kind, token.value))
+
+            self.advance()
+
+            if self.current().kind != "COMMA":
+                break
+
+            self.advance()
+
+        self.expect("RPAREN")
+
+        return arguments
+
+    def parse_parameters(self):
+
+        parameters = []
+
+        if self.current().kind != "LPAREN":
+            return parameters
+
+        self.expect("LPAREN")
+
+        if self.current().kind == "RPAREN":
+            self.advance()
+            return parameters
+
+        while True:
+
+            parameter = self.expect("IDENTIFIER")
+            name = parameter.value
+
+            if name in parameters:
+                raise _error(f"Duplicate parameter: {name}", parameter)
+
+            parameters.append(name)
+
+            if self.current().kind != "COMMA":
+                break
+
+            self.advance()
+
+        self.expect("RPAREN")
+
+        return parameters
+
     def __init__(self, tokens):
+        self.parameters = set()
         self.tokens = tokens
         self.position = 0
         
@@ -68,6 +147,12 @@ class Parser:
         element = self.expect("KEYWORD")
         keyword = element.value
 
+        if keyword == "component":
+            return self.parse_component(root, element)
+
+        if keyword == "use":
+            return self.parse_usage()
+
         if keyword not in CONTAINERS | CONTENT:
             raise _error(f"Invalid element: {keyword}", element)
 
@@ -75,7 +160,7 @@ class Parser:
             "type": keyword,
             "value": None,
             "properties": {},
-            "children": []
+            "children": [],
         }
 
         # Read page name
@@ -88,7 +173,7 @@ class Parser:
 
         # Read content
         elif keyword in CONTENT:
-            node["value"] = self.expect("STRING").value
+            node["value"] = self.parse_value("STRING")
 
         # Check for a nested block
         if self.current().kind == "COLON":
@@ -123,6 +208,9 @@ class Parser:
             # Handle properties
             if token.kind == "KEYWORD" and token.value in PROPERTIES:
 
+                if node["type"] == "component":
+                    raise _error("Component properties must belong to elements", token)
+
                 self.parse_property(node)
 
             # Handle child elements
@@ -140,8 +228,8 @@ class Parser:
         property_token = self.expect("KEYWORD")
         name = property_token.value
         expected_type = PROPERTIES[name]
-        value_token = self.expect(expected_type)
-        value = value_token.value
+        value_token = self.current()
+        value = self.parse_value(expected_type)
 
         if name in node["properties"]:
             raise _error(f"Duplicate property: {name}", property_token)
@@ -150,14 +238,88 @@ class Parser:
             if node["type"] not in CONTAINERS:
                 raise _error(f"{name} requires a layout container", property_token)
 
-        if name == "align":
-            if value not in {"start", "center", "end", "stretch"}:
-                raise _error(f"Invalid alignment: {value}", value_token)
+        if not isinstance(value, tuple):
 
-        if name == "justify":
-            if value not in {"start", "center", "end", "between"}:
-                raise _error(f"Invalid justification: {value}", value_token)
+            if name == "align":
+                if value not in {
+                    "start", "center", "end", "stretch"
+                }:
+                    raise _error(f"Invalid alignment: {value}", value_token)
+
+            if name == "justify":
+                if value not in {
+                    "start", "center", "end", "between"
+                }:
+                    raise _error(f"Invalid justification: {value}", value_token)
 
         node["properties"][name] = value
 
         self.expect("NEWLINE")
+
+
+    def parse_component(self, root, element):
+
+        if not root:
+            raise _error("Components must be declared at the top level", element)
+
+        name = self.expect("IDENTIFIER").value
+        parameters = self.parse_parameters()
+
+        node = {
+            "parameters": parameters,
+            "type": "component",
+            "value": name,
+            "properties": {},
+            "children": []
+        }
+
+        self.expect("COLON")
+        self.expect("NEWLINE")
+        self.expect("INDENT")
+
+        previous_parameters = self.parameters
+
+        self.parameters = set(parameters)
+
+        try:
+            self.parse_block(node)
+
+        finally:
+            self.parameters = previous_parameters
+
+        self.expect("DEDENT")
+
+        if not node["children"]:
+            raise _error("Components must contain at least one element", element)
+
+        return node
+
+    def parse_usage(self):
+
+        name = self.expect("IDENTIFIER").value
+
+        arguments = self.parse_arguments()
+
+        self.expect("NEWLINE")
+
+        return {
+            "type": "use",
+            "value": name,
+            "arguments": arguments,
+            "properties": {},
+            "children": []
+        }
+
+    def parse_value(self, expected_type):
+
+        token = self.current()
+
+        if (
+            token.kind == "IDENTIFIER"
+            and token.value in self.parameters
+        ):
+            self.advance()
+
+            return ("PARAMETER", token.value)
+
+        return self.expect(expected_type).value

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Fgen</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: system-ui, sans-serif;
+            }
+
+            h1, p {
+                margin: 0;
+            }
+
+            button {
+                font: inherit;
+            }
+        </style>
+    </head>
+    <body>
+        <main style="display: flex; flex-direction: column; min-height: 100vh; background-color: whitesmoke;">
+            <div style="display: flex; flex-direction: column; background-color: midnightblue; padding: 32px; gap: 40px;">
+                <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+                    <h1 style="font-size: 32px; color: white;">Fgen</h1>
+                    <p style="font-size: 14px; color: lightsteelblue;">OPEN SOURCE</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px;">
+                    <p style="color: deepskyblue; font-size: 14px;">THE DECLARATIVE FRONTEND LANGUAGE</p>
+                    <h1 style="font-size: 48px; color: white;">Build interfaces.</h1>
+                    <h1 style="font-size: 48px; color: lightskyblue;">Not boilerplate.</h1>
+                    <p style="font-size: 20px; color: lightgray;">One language. Natural syntax. Native web output.</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center; gap: 12px;">
+                    <div style="display: flex; flex-direction: column; background-color: navy; border-radius: 12px; padding: 16px; align-items: center; gap: 8px;">
+                        <h1 style="font-size: 32px; color: white;">21</h1>
+                        <p style="color: lightsteelblue;">Tests</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; background-color: navy; border-radius: 12px; padding: 16px; align-items: center; gap: 8px;">
+                        <h1 style="font-size: 32px; color: white;">0</h1>
+                        <p style="color: lightsteelblue;">Dependencies</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; background-color: navy; border-radius: 12px; padding: 16px; align-items: center; gap: 8px;">
+                        <h1 style="font-size: 32px; color: white;">MIT</h1>
+                        <p style="color: lightsteelblue;">License</p>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; padding: 32px; gap: 24px;">
+                <p style="color: slategray; font-size: 14px;">01 / PHILOSOPHY</p>
+                <h1 style="font-size: 36px; color: midnightblue;">Less complexity. More creation.</h1>
+                <div style="display: flex; flex-direction: column; background-color: white; border-radius: 16px; padding: 24px; gap: 12px;">
+                    <p style="color: slategray;">01</p>
+                    <h1 style="font-size: 28px; color: navy;">Natural by design</h1>
+                    <p style="font-size: 18px; color: darkslategray;">Express your intentions without unnecessary implementation details.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: white; border-radius: 16px; padding: 24px; gap: 12px;">
+                    <p style="color: slategray;">02</p>
+                    <h1 style="font-size: 28px; color: navy;">One unified language</h1>
+                    <p style="font-size: 18px; color: darkslategray;">Structure, styling and layout belong together.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: white; border-radius: 16px; padding: 24px; gap: 12px;">
+                    <p style="color: slategray;">03</p>
+                    <h1 style="font-size: 28px; color: navy;">Native web output</h1>
+                    <p style="font-size: 18px; color: darkslategray;">Compiled directly into HTML and CSS. No proprietary browser runtime.</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; background-color: midnightblue; padding: 32px; gap: 20px;">
+                <p style="color: lightskyblue; font-size: 14px;">02 / GET STARTED</p>
+                <h1 style="color: white; font-size: 36px;">Your first website.</h1>
+                <div style="display: flex; flex-direction: column; background-color: black; padding: 24px; border-radius: 12px; gap: 12px;">
+                    <p style="color: lightgreen;">git clone https://github.com/Mughees0/fgen.git</p>
+                    <p style="color: lightgreen;">cd fgen</p>
+                    <p style="color: lightgreen;">python3 compiler.py examples/hello.ui</p>
+                </div>
+                <p style="color: lightgray; font-size: 18px;">Three commands. Zero third-party runtime dependencies.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; background-color: white; padding: 32px; gap: 16px;">
+                <p style="color: slategray; font-size: 14px;">03 / ARCHITECTURE</p>
+                <h1 style="color: midnightblue; font-size: 36px;">From intention to interface.</h1>
+                <div style="display: flex; flex-direction: column; background-color: midnightblue; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p style="color: white; font-size: 20px;">Fgen source code</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <p style="font-size: 24px; color: slategray;">↓</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: whitesmoke; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p>Lexical analysis</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <p style="font-size: 24px; color: slategray;">↓</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: whitesmoke; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p>Recursive descent parser</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <p style="font-size: 24px; color: slategray;">↓</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: whitesmoke; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p>Abstract syntax tree</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <p style="font-size: 24px; color: slategray;">↓</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: whitesmoke; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p>Code generation</p>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <p style="font-size: 24px; color: slategray;">↓</p>
+                </div>
+                <div style="display: flex; flex-direction: column; background-color: midnightblue; padding: 20px; border-radius: 12px; align-items: center;">
+                    <p style="color: white; font-size: 20px;">Native HTML and CSS</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; background-color: midnightblue; padding: 40px; gap: 20px;">
+                <h1 style="font-size: 36px; color: white;">Built in the open.</h1>
+                <p style="font-size: 20px; color: lightgray;">Help shape a simpler future for frontend development.</p>
+                <p style="color: lightskyblue;">github.com/Mughees0/fgen</p>
+                <p style="color: lightsteelblue; font-size: 14px;">Fgen | MIT License | 2026</p>
+            </div>
+        </main>
+    </body>
+</html>

@@ -6,3 +6,4 @@ index.html
 website.html
 dist/
 build/
+!docs/index.html

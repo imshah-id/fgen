@@ -1,0 +1,301 @@
+
+page Fgen:
+    background whitesmoke
+
+    column:
+        background midnightblue
+        padding 32
+        spacing 40
+
+        row:
+            justify between
+            align center
+
+            heading "Fgen":
+                size 32
+                color white
+
+            text "OPEN SOURCE":
+                size 14
+                color lightsteelblue
+
+        column:
+            spacing 16
+            padding 16
+
+            text "THE DECLARATIVE FRONTEND LANGUAGE":
+                color deepskyblue
+                size 14
+
+            heading "Build interfaces.":
+                size 48
+                color white
+
+            heading "Not boilerplate.":
+                size 48
+                color lightskyblue
+
+            text "One language. Natural syntax. Native web output.":
+                size 20
+                color lightgray
+
+        row:
+            justify center
+            spacing 12
+
+            column:
+                background navy
+                rounded 12
+                padding 16
+                align center
+                spacing 8
+
+                heading "21":
+                    size 32
+                    color white
+
+                text "Tests":
+                    color lightsteelblue
+
+            column:
+                background navy
+                rounded 12
+                padding 16
+                align center
+                spacing 8
+
+                heading "0":
+                    size 32
+                    color white
+
+                text "Dependencies":
+                    color lightsteelblue
+
+            column:
+                background navy
+                rounded 12
+                padding 16
+                align center
+                spacing 8
+
+                heading "MIT":
+                    size 32
+                    color white
+
+                text "License":
+                    color lightsteelblue
+
+    column:
+        padding 32
+        spacing 24
+
+        text "01 / PHILOSOPHY":
+            color slategray
+            size 14
+
+        heading "Less complexity. More creation.":
+            size 36
+            color midnightblue
+
+        column:
+            background white
+            rounded 16
+            padding 24
+            spacing 12
+
+            text "01":
+                color slategray
+
+            heading "Natural by design":
+                size 28
+                color navy
+
+            text "Express your intentions without unnecessary implementation details.":
+                size 18
+                color darkslategray
+
+        column:
+            background white
+            rounded 16
+            padding 24
+            spacing 12
+
+            text "02":
+                color slategray
+
+            heading "One unified language":
+                size 28
+                color navy
+
+            text "Structure, styling and layout belong together.":
+                size 18
+                color darkslategray
+
+        column:
+            background white
+            rounded 16
+            padding 24
+            spacing 12
+
+            text "03":
+                color slategray
+
+            heading "Native web output":
+                size 28
+                color navy
+
+            text "Compiled directly into HTML and CSS. No proprietary browser runtime.":
+                size 18
+                color darkslategray
+
+    column:
+        background midnightblue
+        padding 32
+        spacing 20
+
+        text "02 / GET STARTED":
+            color lightskyblue
+            size 14
+
+        heading "Your first website.":
+            color white
+            size 36
+
+        column:
+            background black
+            padding 24
+            rounded 12
+            spacing 12
+
+            text "git clone https://github.com/Mughees0/fgen.git":
+                color lightgreen
+
+            text "cd fgen":
+                color lightgreen
+
+            text "python3 compiler.py examples/hello.ui":
+                color lightgreen
+
+        text "Three commands. Zero third-party runtime dependencies.":
+            color lightgray
+            size 18
+
+    column:
+        background white
+        padding 32
+        spacing 16
+
+        text "03 / ARCHITECTURE":
+            color slategray
+            size 14
+
+        heading "From intention to interface.":
+            color midnightblue
+            size 36
+
+        column:
+            background midnightblue
+            padding 20
+            rounded 12
+            align center
+
+            text "Fgen source code":
+                color white
+                size 20
+
+        row:
+            justify center
+
+            text "↓":
+                size 24
+                color slategray
+
+        column:
+            background whitesmoke
+            padding 20
+            rounded 12
+            align center
+
+            text "Lexical analysis"
+
+        row:
+            justify center
+
+            text "↓":
+                size 24
+                color slategray
+
+        column:
+            background whitesmoke
+            padding 20
+            rounded 12
+            align center
+
+            text "Recursive descent parser"
+
+        row:
+            justify center
+
+            text "↓":
+                size 24
+                color slategray
+
+        column:
+            background whitesmoke
+            padding 20
+            rounded 12
+            align center
+
+            text "Abstract syntax tree"
+
+        row:
+            justify center
+
+            text "↓":
+                size 24
+                color slategray
+
+        column:
+            background whitesmoke
+            padding 20
+            rounded 12
+            align center
+
+            text "Code generation"
+
+        row:
+            justify center
+
+            text "↓":
+                size 24
+                color slategray
+
+        column:
+            background midnightblue
+            padding 20
+            rounded 12
+            align center
+
+            text "Native HTML and CSS":
+                color white
+                size 20
+
+    column:
+        background midnightblue
+        padding 40
+        spacing 20
+
+        heading "Built in the open.":
+            size 36
+            color white
+
+        text "Help shape a simpler future for frontend development.":
+            size 20
+            color lightgray
+
+        text "github.com/Mughees0/fgen":
+            color lightskyblue
+
+        text "Fgen | MIT License | 2026":
+            color lightsteelblue
+            size 14

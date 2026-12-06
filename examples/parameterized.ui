@@ -1,0 +1,38 @@
+
+component Arrow:
+    row:
+        justify center
+
+        text "↓":
+            size 24
+            color slategray
+
+component Stage(name, shade, space):
+    column:
+        background shade
+        padding space
+        rounded 12
+        align center
+
+        heading name:
+            color white
+            size 24
+
+page Home:
+    background whitesmoke
+    padding 40
+    spacing 16
+
+    heading "Fgen Compiler":
+        color midnightblue
+        size 36
+
+    use Stage("Source Code", midnightblue, 20)
+    use Arrow
+    use Stage("Lexer", navy, 20)
+    use Arrow
+    use Stage("Parser", darkgreen, 20)
+    use Arrow
+    use Stage("Resolver", purple, 20)
+    use Arrow
+    use Stage("Generator", teal, 20)

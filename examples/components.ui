@@ -1,0 +1,36 @@
+
+component Arrow:
+    row:
+        justify center
+
+        text "↓":
+            size 24
+            color slategray
+
+component Stage:
+    column:
+        background midnightblue
+        rounded 12
+        padding 20
+        align center
+
+        text "Compilation stage":
+            color white
+            size 20
+
+page Home:
+    background whitesmoke
+    padding 40
+    spacing 16
+
+    heading "Fgen Compiler":
+        color midnightblue
+        size 36
+
+    use Stage
+    use Arrow
+    use Stage
+    use Arrow
+    use Stage
+    use Arrow
+    use Stage
